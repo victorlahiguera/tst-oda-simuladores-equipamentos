@@ -380,13 +380,13 @@ function loadUnity() {
     createUnityInstance(
       document.querySelector("#unityCanvas"),
       {
-        dataUrl: "Build/Build.data.unityweb",
-        frameworkUrl: "Build/Build.framework.js.unityweb",
-        codeUrl: "Build/Build.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "SenacRS",
-        productName: "UnityTemplate2024",
-        productVersion: "0.1.0",
+        dataUrl: 'Build/Build.data.unityweb',
+        frameworkUrl: 'Build/Build.framework.js.unityweb',
+        codeUrl: 'Build/Build.wasm.unityweb',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: 'SenacRS',
+        productName: 'UnityTemplate2024',
+        productVersion: '0.1.0',
         devicePixelRatio: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2),
       },
       (progress) => updateProgressBar(progress),
@@ -412,9 +412,4 @@ function AbrirGuardaChuva() {
     window.parent.postMessage({ tipo: "simulacao-concluida" }, "*");
     return;
   }
-}
-
-function AbrirQuestionario() {
-  // Dentro do ODA (iframe): avisa a página principal, que fecha o simulador
-  // e volta para a página do equipamento.
 }
