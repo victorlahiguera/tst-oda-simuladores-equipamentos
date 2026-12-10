@@ -376,6 +376,7 @@ function loadUnity() {
   loaderScript.src = "Build/Build.loader.js";
   loaderScript.async = true;
   loaderScript.onload = () => {
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     createUnityInstance(
       document.querySelector("#unityCanvas"),
       {
@@ -386,6 +387,7 @@ function loadUnity() {
         companyName: "SenacRS",
         productName: "UnityTemplate2024",
         productVersion: "0.1.0",
+        devicePixelRatio: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2),
       },
       (progress) => updateProgressBar(progress),
     )
